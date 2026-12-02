@@ -185,6 +185,9 @@ class My_Articles_Render_Controller {
         $inline_styles = $this->shortcode->get_inline_styles_declaration( $options, $instance_id );
 
         $wrapper_class = 'my-articles-wrapper my-articles-' . esc_attr( $options['display_mode'] ?? 'grid' );
+        if ( ! empty( $options['follow_theme'] ) ) {
+            $wrapper_class .= ' my-articles-theme-style';
+        }
 
         if ( ! empty( $options['hover_lift_desktop'] ) ) {
             $wrapper_class .= ' my-articles-has-hover-lift';

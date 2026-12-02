@@ -109,6 +109,18 @@ if ( ! class_exists( 'My_Articles_Settings_Sanitizer' ) ) {
                     'absent_value' => 0,
                     'label'        => self::translate( 'Afficher la catégorie' ),
                 ),
+                'follow_theme' => array(
+                    'type' => 'bool',
+                    'default' => 0,
+                    'absent_value' => 0,
+                    'label' => self::translate( 'Suivre le style du thème' ),
+                ),
+                'keep_title_color' => array(
+                    'type' => 'bool',
+                    'default' => 0,
+                    'absent_value' => 0,
+                    'label' => self::translate( 'Garder la couleur du titre en mode thème' ),
+                ),
                 'show_author' => array(
                     'type'         => 'bool',
                     'default'      => 1,

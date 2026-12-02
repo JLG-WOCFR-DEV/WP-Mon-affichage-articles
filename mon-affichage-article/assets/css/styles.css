@@ -1273,3 +1273,33 @@
     box-shadow: 0 14px 26px -14px var(--my-articles-color-accent-soft);
 }
 
+
+.my-articles-theme-style {
+    --my-articles-theme-accent: var(--ast-global-color-0, var(--wp--preset--color--primary, currentColor));
+}
+
+.my-articles-theme-style .my-article-item .my-article-excerpt .my-article-read-more {
+    color: var(--my-articles-theme-accent);
+}
+
+.my-articles-theme-style :is(.my-articles-filter-nav li :is(a, button), .my-articles-load-more-btn, .my-articles-pagination .page-numbers) {
+    color: var(--my-articles-theme-accent);
+    background: var(--ast-global-color-5, var(--wp--preset--color--base, transparent));
+    border: 1px solid currentColor;
+    font-family: inherit;
+}
+
+.my-articles-theme-style :is(.my-articles-filter-nav li.active :is(a, button), .my-articles-pagination .current) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.my-articles-theme-style :is(.my-articles-filter-nav li :is(a, button), .my-articles-load-more-btn, .my-articles-pagination a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.my-articles-wrapper.my-articles-theme-style .my-article-item .article-title,
+.my-articles-wrapper.my-articles-theme-style .my-article-item:is(:hover, :focus-within) .article-title {
+    color: var(--my-articles-title-color);
+}

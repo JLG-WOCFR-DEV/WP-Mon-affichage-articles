@@ -51,6 +51,7 @@ class My_Articles_Metaboxes {
         }
 
         wp_enqueue_style( 'wp-color-picker' );
+        wp_enqueue_style( 'my-articles-styles' );
         wp_enqueue_style( 'select2-css', MY_ARTICLES_PLUGIN_URL . 'assets/vendor/select2/select2.min.css', [], '4.1.0-rc.0' );
 
         wp_enqueue_script( 'my-articles-admin-script', MY_ARTICLES_PLUGIN_URL . 'assets/js/admin.js', array( 'wp-color-picker' ), MY_ARTICLES_VERSION, true );
@@ -167,6 +168,16 @@ class My_Articles_Metaboxes {
 
             if ( ! empty( $preview_tokens['foreground'] ) && is_string( $preview_tokens['foreground'] ) ) {
                 $style_parts[] = '--my-articles-preview-ink: ' . esc_attr( $preview_tokens['foreground'] ) . ';';
+            }
+
+            foreach ( (array) ( $preview_tokens['palette'] ?? array() ) as $slug => $color ) {
+                $property = sanitize_key( $slug );
+                if ( $property !== '' ) {
+                    $style_parts[] = '--wp--preset--color--' . $property . ': ' . $color . ';';
+                    if ( strpos( $property, 'ast-global-color-' ) === 0 ) {
+                        $style_parts[] = '--' . $property . ': ' . $color . ';';
+                    }
+                }
             }
 
             if ( ! empty( $style_parts ) ) {
@@ -636,6 +647,11 @@ class My_Articles_Metaboxes {
         $this->render_field('module_bg_color', esc_html__('Fond du module', 'mon-articles'), 'color', $opts, ['default' => 'rgba(255,255,255,0)', 'alpha' => true]);
         $this->render_field('vignette_bg_color', esc_html__('Fond de la vignette', 'mon-articles'), 'color', $opts, ['default' => '#ffffff']);
         $this->render_field('title_wrapper_bg_color', esc_html__('Fond du bloc titre', 'mon-articles'), 'color', $opts, ['default' => '#ffffff']);
+        $this->render_field('follow_theme', esc_html__('Suivre le style du thème', 'mon-articles'), 'checkbox', $opts, [
+            'default' => 0,
+            'description' => __('Reprend la typographie et les couleurs du thème. La prévisualisation utilise les articles de ce module.', 'mon-articles'),
+        ]);
+        $this->render_field('keep_title_color', esc_html__('Garder la couleur du titre en mode thème', 'mon-articles'), 'checkbox', $opts, ['default' => 0]);
         $this->render_field('title_color', esc_html__('Couleur du titre', 'mon-articles'), 'color', $opts, ['default' => '#333333']);
         $this->render_field('meta_color', esc_html__('Couleur du texte (méta)', 'mon-articles'), 'color', $opts, ['default' => '#6b7280']);
         $this->render_field('meta_color_hover', esc_html__('Couleur (méta, survol)', 'mon-articles'), 'color', $opts, ['default' => '#000000']);
@@ -1209,6 +1225,8 @@ class My_Articles_Metaboxes {
             ? min( 20, max( 8, absint( $input['meta_font_size'] ) ) )
             : 12;
         $sanitized['show_category'] = isset( $input['show_category'] ) ? 1 : 0;
+        $sanitized['follow_theme'] = empty( $input['follow_theme'] ) ? 0 : 1;
+        $sanitized['keep_title_color'] = empty( $input['keep_title_color'] ) ? 0 : 1;
         $sanitized['show_author'] = isset( $input['show_author'] ) ? 1 : 0;
         $sanitized['show_date'] = isset( $input['show_date'] ) ? 1 : 0;
 

@@ -164,6 +164,17 @@ if ( ! function_exists( 'my_articles_get_theme_preview_tokens' ) ) {
             }
         }
 
+        if ( is_callable( array( 'Astra_Global_Palette', 'generate_global_palette_style' ) ) ) {
+            foreach ( Astra_Global_Palette::generate_global_palette_style() as $key => $value ) {
+                $color = my_articles_normalize_color_value( $value );
+                if ( $color ) {
+                    $tokens['palette'][ ltrim( $key, '-' ) ] = $color;
+                }
+            }
+            $tokens['background'] = $tokens['background'] ?: ( $tokens['palette']['ast-global-color-5'] ?? '' );
+            $tokens['foreground'] = $tokens['foreground'] ?: ( $tokens['palette']['ast-global-color-3'] ?? '' );
+        }
+
         if ( '' === $tokens['background'] ) {
             foreach ( array( 'background', 'base', 'body', 'surface' ) as $candidate ) {
                 if ( isset( $tokens['palette'][ $candidate ] ) ) {

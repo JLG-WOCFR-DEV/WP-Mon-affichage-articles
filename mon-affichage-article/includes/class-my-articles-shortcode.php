@@ -1125,6 +1125,8 @@ JS;
             'load_more_auto' => 0,
             'design_preset' => 'custom',
             'design_preset_locked' => 0,
+            'follow_theme' => 0,
+            'keep_title_color' => 0,
             'enable_keyword_search' => 0,
             'show_category_filter' => 0,
             'filter_alignment' => 'right',
@@ -2806,6 +2808,21 @@ JS;
             '--my-articles-card-surface-color'     => $vignette_bg_color,
             '--my-articles-title-surface-color'    => $title_wrapper_bg,
         );
+
+        if ( ! empty( $options['follow_theme'] ) ) {
+            $custom_properties = array_replace( $custom_properties, array(
+                '--my-articles-meta-color'          => 'var(--ast-global-color-3,var(--wp--preset--color--contrast,currentColor))',
+                '--my-articles-meta-hover-color'    => 'var(--ast-global-color-1,var(--wp--preset--color--primary,currentColor))',
+                '--my-articles-excerpt-color'       => 'var(--ast-global-color-3,var(--wp--preset--color--contrast,currentColor))',
+                '--my-articles-pagination-color'    => 'var(--ast-global-color-0,var(--wp--preset--color--primary,currentColor))',
+                '--my-articles-surface-color'       => 'transparent',
+                '--my-articles-card-surface-color'  => 'var(--ast-global-color-5,var(--wp--preset--color--base,transparent))',
+                '--my-articles-title-surface-color' => 'transparent',
+            ) );
+            if ( empty( $options['keep_title_color'] ) ) {
+                $custom_properties['--my-articles-title-color'] = 'var(--ast-global-color-2,var(--wp--preset--color--contrast,currentColor))';
+            }
+        }
 
         $declarations = array();
 
